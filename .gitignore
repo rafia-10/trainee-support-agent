@@ -1,0 +1,18 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.pytest_cache/
+evals/last_run.json
+flood_report.md
+flood_questions.csv
+memory/answers/_inbox/
+.venv/
+venv/
+.env.*
+!.env.example
+# Real Slack data: keep out of Git (trainee messages)
+slack-export/
+*.zip
+evals/golden_candidates.csv

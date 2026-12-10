@@ -1,0 +1,11 @@
+slack_bolt>=1.21
+slack_sdk>=3.33
+anthropic>=0.40
+psycopg[binary]>=3.2
+pgvector>=0.3
+numpy>=1.26
+fastembed>=0.4
+python-dotenv>=1.0
+flask>=3.0
+gunicorn>=22.0
+pytest>=8.0

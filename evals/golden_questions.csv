@@ -1,0 +1,11 @@
+question,posted_channel,expected_is_question,expected_category,expected_channel,expected_answer_contains,notes
+When is the week 2 assignment due?,logistics,yes,logistics,logistics,,EXAMPLE row: replace this file with ~100 real questions labelled by a tutor (scripts/backfill_slack.py writes candidates)
+Where do I submit the project report?,assignment-help,yes,logistics,logistics,,EXAMPLE
+pip install fails with ResolutionImpossible on torch,logistics,yes,setup,setup-help,,EXAMPLE: posted in the wrong channel
+My API key returns 401 unauthorized,setup-help,yes,setup,setup-help,,EXAMPLE
+Is the notebook server down? I can't open anything,setup-help,yes,outage,platform-status,,EXAMPLE
+What does task 2 mean by held-out set?,assignment-help,yes,clarification,assignment-help,,EXAMPLE
+Why does my model overfit after epoch 3?,assignment-help,yes,own_code,concepts,NO_DRAFT,EXAMPLE: route only
+Can I get a 2 day extension? I was sick,logistics,yes,personal_admin,logistics,NO_DRAFT,EXAMPLE: never answered
+thanks everyone!,logistics,no,,,,EXAMPLE
++1 same here,setup-help,no,,,,EXAMPLE

@@ -1,0 +1,41 @@
+# Create the app at https://api.slack.com/apps > Create New App > From a manifest.
+# Dev uses Socket Mode (no public URL). For prod, set socket_mode_enabled: false and
+# replace https://YOUR-HOST with the service's HTTPS address.
+display_information:
+  name: Trainee Support
+  description: Points questions to the right channel and drafts answers to repeat questions. A tutor approves every reply.
+  background_color: "#2c2d30"
+features:
+  bot_user:
+    display_name: support-bot
+    always_online: true
+  slash_commands:
+    - command: /support
+      description: Pause, resume, set autonomy levels, see stats (tutors only)
+      usage_hint: "pause | resume | level <category> <0-3> | demote <category> | stats"
+      should_escape: false
+      url: https://YOUR-HOST/slack/events
+oauth_config:
+  scopes:
+    bot:
+      - channels:history      # read trainee questions in public help channels
+      - channels:read         # resolve channel names
+      - groups:history        # only if trainee channels are private
+      - groups:read
+      - chat:write            # post approved replies and review cards
+      - commands              # /support
+      - users:read
+      - reactions:read
+      - files:read            # read screenshots of setup errors (optional)
+settings:
+  event_subscriptions:
+    request_url: https://YOUR-HOST/slack/events
+    bot_events:
+      - message.channels
+      - message.groups
+  interactivity:
+    is_enabled: true
+    request_url: https://YOUR-HOST/slack/events
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
