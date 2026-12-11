@@ -287,3 +287,17 @@ def test_admins_only_still_locks_review(make_agent):
     agent, slack = make_agent(tutor_user_ids=[], admin_user_ids=["UADMIN"])
     assert review.can_review(agent, "UADMIN") and not review.can_review(agent, "URANDOM")
     assert commands.handle(agent, "URANDOM", "pause").startswith("Only tutors")
+
+
+def test_morning_report_retries_after_a_failed_post(make_agent):
+    agent, slack = make_agent(report_hour=0)
+    real = slack.chat_postMessage
+    slack.chat_postMessage = lambda **kw: (_ for _ in ()).throw(ConnectionError("offline"))
+    try:
+        worker.housekeeping(agent)
+    except ConnectionError:
+        pass
+    assert report.due(agent), "a failed post must not count as today's report"
+    slack.chat_postMessage = real
+    worker.housekeeping(agent)
+    assert not report.due(agent) and any("Morning report" in p["text"] for p in slack.in_channel("C_REVIEW"))

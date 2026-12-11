@@ -77,16 +77,17 @@ def render(st: dict, title: str = "Morning report") -> str:
     return "\n".join(lines)
 
 
+def _today(agent) -> str:
+    return dt.datetime.now(ZoneInfo(agent.s.report_tz)).date().isoformat()
+
+
 def post_morning_report(agent) -> None:
     agent.slack.chat_postMessage(channel=agent.s.review_channel_id, text=render(collect(agent)), unfurl_links=False)
+    # Marked as sent only after Slack accepted it, so a network blip means a retry, not a skipped day.
+    agent.db.kv_set("last_report", _today(agent))
 
 
 def due(agent) -> bool:
-    """True once per day at REPORT_HOUR in REPORT_TZ."""
-    tz = ZoneInfo(agent.s.report_tz)
-    local = dt.datetime.now(tz)
-    today = local.date().isoformat()
-    if local.hour >= agent.s.report_hour and agent.db.kv_get("last_report") != today:
-        agent.db.kv_set("last_report", today)
-        return True
-    return False
+    """True from REPORT_HOUR in REPORT_TZ until today's report has been posted."""
+    local = dt.datetime.now(ZoneInfo(agent.s.report_tz))
+    return local.hour >= agent.s.report_hour and agent.db.kv_get("last_report") != _today(agent)

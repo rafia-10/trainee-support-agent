@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from app.config import Settings  # noqa: E402
 from app.db import Database  # noqa: E402
 from app.embeddings import get_embedder  # noqa: E402
-from app.llm import AnthropicLLM, FakeLLM  # noqa: E402
+from app.llm import FakeLLM, build_llm  # noqa: E402
 from app.memory import Memory  # noqa: E402
 from app.slack_history import load_api, load_export, permalink  # noqa: E402
 
@@ -104,7 +104,7 @@ def main(argv=None) -> int:
     embedder = get_embedder("hash" if a.offline else s.embedder, s.embed_model)
     mem = Memory(s.memory_dir, Database("sqlite:///:memory:"), embedder)
     guide = mem.channel_guide_text()
-    llm = FakeLLM(mem) if a.offline else AnthropicLLM(s.anthropic_api_key, s.classifier_model, s.drafter_model, s.prompts_dir)
+    llm = FakeLLM(mem) if a.offline else build_llm(s, mem)
     with ThreadPoolExecutor(max_workers=4) as pool:
         cls = list(pool.map(lambda m: llm.classify(m.text or "(screenshot)", m.channel, guide), in_window))
     qs = [(m, c) for m, c in zip(in_window, cls) if c.is_question and c.question_confidence >= s.question_min_confidence]

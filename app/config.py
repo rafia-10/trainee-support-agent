@@ -45,6 +45,8 @@ class Settings:
     slack_signing_secret: str = ""
     slack_app_token: str = ""
     anthropic_api_key: str = ""
+    anthropic_auth_token: str = ""        # bearer token, e.g. an OpenRouter key
+    anthropic_base_url: str = ""          # e.g. https://openrouter.ai/api (empty = Anthropic)
     database_url: str = "sqlite:///./tsa.db"
     review_channel_id: str = ""
     watched_channel_ids: list[str] = field(default_factory=list)
@@ -85,6 +87,8 @@ class Settings:
             slack_signing_secret=e("SLACK_SIGNING_SECRET", ""),
             slack_app_token=e("SLACK_APP_TOKEN", ""),
             anthropic_api_key=e("ANTHROPIC_API_KEY", ""),
+            anthropic_auth_token=e("ANTHROPIC_AUTH_TOKEN", ""),
+            anthropic_base_url=e("ANTHROPIC_BASE_URL", ""),
             database_url=e("DATABASE_URL", "sqlite:///./tsa.db"),
             review_channel_id=e("REVIEW_CHANNEL_ID", ""),
             watched_channel_ids=_list(e("WATCHED_CHANNEL_IDS")),

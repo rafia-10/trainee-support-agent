@@ -33,8 +33,8 @@ def build_agent(settings: Settings | None = None, slack_client=None) -> Agent:
     missing = [k for k in ("slack_bot_token", "review_channel_id") if not getattr(s, k)]
     if not s.watched_channel_ids:
         missing.append("watched_channel_ids")
-    if s.llm == "anthropic" and not s.anthropic_api_key:
-        missing.append("anthropic_api_key")
+    if s.llm == "anthropic" and not (s.anthropic_api_key or s.anthropic_auth_token):
+        missing.append("anthropic_api_key (or ANTHROPIC_AUTH_TOKEN for a gateway such as OpenRouter)")
     if not s.slack_app_token and not s.slack_signing_secret:
         missing.append("slack_signing_secret")  # HTTP mode: needed to verify requests come from Slack
     if s.env == "prod" and not (s.tutor_user_ids or s.admin_user_ids):

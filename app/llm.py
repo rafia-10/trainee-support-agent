@@ -101,11 +101,14 @@ def format_sources(matches: list[dict]) -> str:
 
 
 class AnthropicLLM:
-    def __init__(self, api_key: str, classifier_model: str, drafter_model: str, prompts_dir: Path, client=None):
+    def __init__(self, api_key: str, classifier_model: str, drafter_model: str, prompts_dir: Path, client=None,
+                 *, auth_token: str = "", base_url: str = ""):
         if client is None:
             import anthropic
 
-            client = anthropic.Anthropic(api_key=api_key or None, max_retries=3)
+            # base_url + auth_token route the same Messages API through a gateway such as OpenRouter.
+            client = anthropic.Anthropic(api_key=api_key or None, auth_token=auth_token or None,
+                                         base_url=base_url or None, max_retries=3)
         self.client = client
         self.classifier_model = classifier_model
         self.drafter_model = drafter_model
@@ -254,5 +257,6 @@ class FakeLLM:
 def build_llm(settings, memory):
     if settings.llm == "fake":
         return FakeLLM(memory)
-    return AnthropicLLM(settings.anthropic_api_key, settings.classifier_model,
-                        settings.drafter_model, settings.prompts_dir)
+    return AnthropicLLM(settings.anthropic_api_key, settings.classifier_model, settings.drafter_model,
+                        settings.prompts_dir, auth_token=settings.anthropic_auth_token,
+                        base_url=settings.anthropic_base_url)

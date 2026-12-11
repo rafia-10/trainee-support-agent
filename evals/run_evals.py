@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from app.config import NEVER_ANSWER, ROUTE_ONLY, Settings  # noqa: E402
 from app.db import Database  # noqa: E402
 from app.embeddings import get_embedder  # noqa: E402
-from app.llm import AnthropicLLM, FakeLLM  # noqa: E402
+from app.llm import FakeLLM, build_llm  # noqa: E402
 from app.memory import Memory  # noqa: E402
 from app.retrieve import find_matches  # noqa: E402
 
@@ -52,7 +52,7 @@ def main(argv=None) -> int:
     db.migrate(emb.dim)
     mem = Memory(s.memory_dir, db, emb)
     mem.reindex()
-    llm = FakeLLM(mem) if a.offline else AnthropicLLM(s.anthropic_api_key, s.classifier_model, s.drafter_model, s.prompts_dir)
+    llm = FakeLLM(mem) if a.offline else build_llm(s, mem)
     guide = mem.channel_guide_text()
 
     hits = {k: [0, 0] for k in BARS}
